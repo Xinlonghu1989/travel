@@ -1,0 +1,1485 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>つくば発 四国10日間家族旅行プラン</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #e0f7ff 0%, #b3e5fc 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 150, 200, 0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .trip-info {
+            background: #e1f5fe;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #4fc3f7;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 10px 20px;
+        }
+
+        .info-item .label {
+            color: #0277bd;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .info-item .value {
+            color: #01579b;
+            font-size: 1.1em;
+        }
+
+        .tabs {
+            display: flex;
+            background: #b3e5fc;
+            overflow-x: auto;
+            border-bottom: 2px solid #4fc3f7;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            background: #b3e5fc;
+            border: none;
+            font-size: 1em;
+            font-weight: bold;
+            color: #01579b;
+            transition: all 0.3s;
+            white-space: nowrap;
+            border-right: 1px solid #81d4fa;
+        }
+
+        .tab:hover {
+            background: #81d4fa;
+        }
+
+        .tab.active {
+            background: white;
+            color: #0277bd;
+            border-bottom: 3px solid #0277bd;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .location-header {
+            background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .location-header h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .location-header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f0f9ff;
+            border-radius: 10px;
+            border-left: 5px solid #4fc3f7;
+        }
+
+        .section h3 {
+            color: #0277bd;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h3::before {
+            content: "📍";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .section.food h3::before {
+            content: "🍽️";
+        }
+
+        .section.driving h3::before {
+            content: "🚗";
+        }
+
+        .section.schedule h3::before {
+            content: "📅";
+        }
+
+        .option-group {
+            margin-bottom: 30px;
+        }
+
+        .option-group h4 {
+            color: #0277bd;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #4fc3f7;
+        }
+
+        .attraction {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #b3e5fc;
+        }
+
+        .attraction h5 {
+            color: #0277bd;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .attraction .address {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            padding-left: 20px;
+        }
+
+        .attraction .address::before {
+            content: "📍 ";
+        }
+
+        .attraction .website {
+            color: #0277bd;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            padding-left: 20px;
+        }
+
+        .attraction .website::before {
+            content: "🌐 ";
+        }
+
+        .attraction .website a {
+            color: #0277bd;
+            text-decoration: none;
+        }
+
+        .attraction .website a:hover {
+            text-decoration: underline;
+        }
+
+        .attraction .description {
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+
+        .info-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 2px solid #b3e5fc;
+            line-height: 1.8;
+        }
+
+        .info-box p {
+            margin: 8px 0;
+        }
+
+        .highlight {
+            background: #fff9c4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .driving-time {
+            display: inline-block;
+            background: #4fc3f7;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .tips {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .tips h4 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+
+        .timeline {
+            border-left: 3px solid #4fc3f7;
+            padding-left: 20px;
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "●";
+            position: absolute;
+            left: -27px;
+            color: #4fc3f7;
+            font-size: 1.5em;
+        }
+
+        .timeline-item .day {
+            font-weight: bold;
+            color: #0277bd;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        footer {
+            background: #01579b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tab {
+                padding: 12px 15px;
+                font-size: 0.9em;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 つくば発 四国10日間家族旅行プラン 🌊</h1>
+            <p>家族3人でゆったり楽しむ神戸・四国周遊の旅</p>
+        </header>
+
+        <div class="trip-info">
+            <div class="info-item">
+                <div class="label">旅行期間</div>
+                <div class="value">10日間</div>
+            </div>
+            <div class="info-item">
+                <div class="label">参加者</div>
+                <div class="value">大人2名・子供1名（3歳）</div>
+            </div>
+            <div class="info-item">
+                <div class="label">移動手段</div>
+                <div class="value">自家用車</div>
+            </div>
+            <div class="info-item">
+                <div class="label">総走行距離</div>
+                <div class="value">約1,900km</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="openTab(event, 'overview')">全体概要</button>
+            <button class="tab" onclick="openTab(event, 'nara')">奈良</button>
+            <button class="tab" onclick="openTab(event, 'kobe')">神戸</button>
+            <button class="tab" onclick="openTab(event, 'tokushima')">徳島</button>
+            <button class="tab" onclick="openTab(event, 'kochi')">高知</button>
+            <button class="tab" onclick="openTab(event, 'ehime')">愛媛</button>
+            <button class="tab" onclick="openTab(event, 'kagawa')">香川</button>
+            <button class="tab" onclick="openTab(event, 'aichi')">愛知</button>
+        </div>
+
+        <div id="overview" class="tab-content active">
+            <div class="location-header">
+                <h2>旅行全体概要</h2>
+                <div class="subtitle">10日間の充実した家族旅行プラン</div>
+            </div>
+
+            <div class="section schedule">
+                <h3>旅程スケジュール</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="day">1日目</div>
+                        <p>つくば → 奈良（東大寺、奈良公園）<br>走行時間：約6.5時間、距離：約550km</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="day">2日目</div>
+                        <p>奈良（鹿公園観光）→ 神戸<br>走行時間：約2時間、距離：約80km</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="day">3日目</div>
+                        <p>神戸観光（神戸どうぶつ王国、ハーバーランド）</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="day">4日目</div>
+                        <p>神戸 → 徳島（明石海峡大橋、淡路島経由）<br>走行時間：約2.5時間、距離：約100km</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="day">5日目</div>
+                        <p>徳島観光（鳴門の渦潮、大塚国際美術館）</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="day">6日目</div>
+                        <p>徳島 → 高知（大歩危峡経由）<br>走行時間：約3時間、距離：約130km</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="day">7日目</div>
+                        <p>高知 → 愛媛（仁淀川経由、松山）<br>走行時間：約3時間、距離：約140km</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="day">8日目</div>
+                        <p>愛媛 → 香川（しまなみ海道経由）<br>走行時間：約3時間、距離：約150km</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="day">9日目</div>
+                        <p>香川 → 愛知（瀬戸大橋経由）<br>走行時間：約4.5時間、距離：約350km</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="day">10日目</div>
+                        <p>愛知 → つくば（帰路）<br>走行時間：約4時間、距離：約300km</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>総費用概算（3人家族）</h3>
+                <div class="info-box">
+                    <p><strong>高速道路料金：</strong>約90,000円</p>
+                    <p><strong>ガソリン代：</strong>約35,000円（燃費15km/L想定）</p>
+                    <p><strong>宿泊費：</strong>約135,000円（1泊15,000円×9泊）</p>
+                    <p><strong>食事代：</strong>約100,000円（1日10,000円×10日）</p>
+                    <p><strong>観光・入場料：</strong>約60,000円</p>
+                    <p><strong>フェリー代：</strong>約10,000円</p>
+                    <p><strong>その他・予備費：</strong>約40,000円</p>
+                    <p style="font-size: 1.2em; font-weight: bold; color: #0277bd; margin-top: 10px;"><strong>合計：</strong>約470,000円</p>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4>🌟 旅行を成功させるコツ</h4>
+                <p><strong>1. 柔軟なスケジュール：</strong>お子様の体調や機嫌を最優先に。予定は変更してOK。</p>
+                <p><strong>2. こまめな休憩：</strong>1.5-2時間ごとにSA・PAで休憩。お子様を車外に出してリフレッシュ。</p>
+                <p><strong>3. 早めの行動：</strong>朝は早めに出発し、夕方は早めにホテルへ。余裕を持った行動を。</p>
+                <p><strong>4. 事前予約：</strong>人気レストランや観光施設は事前予約がおすすめ。</p>
+                <p><strong>5. 天候チェック：</strong>出発前に各地の天気予報を確認。雨天時の代替プランも考えておく。</p>
+                <p><strong>6. 楽しむ心：</strong>完璧を求めず、家族で過ごす時間を楽しむことが一番大切！</p>
+            </div>
+        </div>
+
+        <div id="nara" class="tab-content">
+            <div class="location-header">
+                <h2>奈良エリア</h2>
+                <div class="subtitle">1-2日目：古都奈良で歴史と自然を満喫</div>
+            </div>
+
+            <div class="section driving">
+                <h3>移動情報</h3>
+                <div class="info-box">
+                    <p><span class="driving-time">1日目 つくばから：約6.5時間</span></p>
+                    <p><strong>ルート：</strong>つくば → 常磐道 → 首都高 → 東名高速 → 新東名 → 伊勢湾岸道 → 東名阪道 → 西名阪道 → 奈良</p>
+                    <p><strong>距離：</strong>約550km</p>
+                    <p><strong>出発時刻目安：</strong>朝7:00出発 → 途中SA休憩2-3回 → 14:00頃奈良到着</p>
+                    <p style="margin-top: 15px;"><span class="driving-time">2日目 奈良から神戸：約2時間</span></p>
+                    <p><strong>ルート：</strong>奈良 → 第二阪奈道路 → 阪神高速 → 神戸</p>
+                    <p><strong>距離：</strong>約80km</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>おすすめ観光スポット（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：東大寺</h4>
+                    <div class="attraction">
+                        <h5>東大寺</h5>
+                        <div class="address">奈良県奈良市雑司町406-1</div>
+                        <div class="website"><a href="https://www.todaiji.or.jp/" target="_blank">https://www.todaiji.or.jp/</a></div>
+                        <div class="description">
+                            <p>世界遺産に登録されている華厳宗大本山。奈良時代に聖武天皇が建立した日本を代表する寺院です。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>大仏殿：世界最大級の木造建築。高さ約15mの盧舎那仏（大仏様）は圧巻の迫力。3歳のお子様も大仏の大きさに驚くはず！</li>
+                                <li>南大門：国宝の巨大な門。高さ約25mの門には金剛力士像（仁王像）が安置されています。</li>
+                                <li>二月堂：奈良市街を一望できる高台。お水取りで有名な建物です。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>平日の午後は比較的空いています。ベビーカーでも移動可能。大仏殿内の柱くぐり（大仏の鼻の穴と同じ大きさの穴）はお子様に人気。</p>
+                        </div>
+                        <p><strong>拝観時間：</strong>7:30-17:30（季節により変動）</p>
+                        <p><strong>拝観料：</strong>大人600円、小学生300円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：奈良公園・鹿との触れ合い</h4>
+                    <div class="attraction">
+                        <h5>奈良公園</h5>
+                        <div class="address">奈良県奈良市雑司町、春日野町、登大路町一帯</div>
+                        <div class="website"><a href="https://www3.pref.nara.jp/park/" target="_blank">https://www3.pref.nara.jp/park/</a></div>
+                        <div class="description">
+                            <p>約502ヘクタールの広大な都市公園。約1,200頭の野生の鹿が自由に暮らしています。</p>
+                            <p><strong>特徴：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>鹿との触れ合い：鹿せんべい（200円）を購入して餌やり体験。鹿はお辞儀をして催促します。</li>
+                                <li>広大な芝生：お子様が走り回れる開放的な空間。ピクニックにも最適。</li>
+                                <li>四季折々の自然：春は桜、秋は紅葉が美しい。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>鹿は可愛いですが、食べ物を持っていると寄ってきます。お子様の手を離さないように注意。鹿せんべいは鹿せんべい売り場で購入後、すぐにあげましょう。</p>
+                        </div>
+                        <p><strong>入園料：</strong>無料</p>
+                        <p><strong>開園時間：</strong>24時間開放</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：春日大社</h4>
+                    <div class="attraction">
+                        <h5>春日大社</h5>
+                        <div class="address">奈良県奈良市春日野町160</div>
+                        <div class="website"><a href="https://www.kasugataisha.or.jp/" target="_blank">https://www.kasugataisha.or.jp/</a></div>
+                        <div class="description">
+                            <p>世界遺産に登録されている全国の春日神社の総本社。768年創建の歴史ある神社です。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>朱色の社殿：鮮やかな朱色が美しい本殿。</li>
+                                <li>約3,000基の灯籠：参道や回廊に並ぶ石灯籠と釣灯籠。節分と中元の万灯籠は幻想的。</li>
+                                <li>藤の花：4-5月には藤の花が見頃。砂ずりの藤は樹齢700年以上。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>奈良公園から徒歩圏内。参道は緩やかな上り坂ですが、ベビーカーでも可能。</p>
+                        </div>
+                        <p><strong>参拝時間：</strong>6:30-17:30</p>
+                        <p><strong>参拝料：</strong>境内無料（本殿特別参拝は500円）</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section food">
+                <h3>おすすめグルメ（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：柿の葉寿司 平宗</h4>
+                    <div class="attraction">
+                        <h5>柿の葉寿司 平宗 奈良店</h5>
+                        <div class="address">奈良県奈良市今御門町30-1</div>
+                        <div class="website"><a href="https://www.kakinoha.co.jp/" target="_blank">https://www.kakinoha.co.jp/</a></div>
+                        <div class="description">
+                            <p>創業150年以上の老舗。奈良名物の柿の葉寿司は、鯖や鮭を柿の葉で包んだ押し寿司です。</p>
+                            <p><strong>特徴：</strong>柿の葉の香りがほのかに移り、さっぱりとした味わい。お子様向けのメニューもあり、個室も利用可能。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:00-21:00</p>
+                        <p><strong>予算：</strong>大人1,500円、子供800円程度</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：釜飯 志津香</h4>
+                    <div class="attraction">
+                        <h5>釜飯 志津香 公園店</h5>
+                        <div class="address">奈良県奈良市登大路町59-11</div>
+                        <div class="website"><a href="https://www.kamameshi-shizuka.jp/" target="_blank">https://www.kamameshi-shizuka.jp/</a></div>
+                        <div class="description">
+                            <p>奈良の食材を使った釜飯が人気。大和野菜や奈良県産の米を使用した本格釜飯。</p>
+                            <p><strong>特徴：</strong>注文を受けてから一つ一つ炊き上げる釜飯。お子様メニューあり。待ち時間は20-30分程度。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:00-20:00</p>
+                        <p><strong>予算：</strong>1,500-2,500円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：奈良ホテル ティーラウンジ</h4>
+                    <div class="attraction">
+                        <h5>奈良ホテル ティーラウンジ</h5>
+                        <div class="address">奈良県奈良市高畑町1096</div>
+                        <div class="website"><a href="https://www.narahotel.co.jp/" target="_blank">https://www.narahotel.co.jp/</a></div>
+                        <div class="description">
+                            <p>1909年創業の歴史あるクラシックホテル。ティーラウンジでは優雅なティータイムを。</p>
+                            <p><strong>特徴：</strong>アフタヌーンティーセットやケーキセット。お子様連れでも利用しやすい雰囲気。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>10:00-18:00</p>
+                        <p><strong>予算：</strong>2,000-3,500円</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4>💡 奈良観光のポイント</h4>
+                <p>・鹿は可愛いですが、食べ物を持っていると寄ってきます。お子様の手を離さないように注意。</p>
+                <p>・奈良公園周辺は坂道が多いので、歩きやすい靴で。</p>
+                <p>・東大寺周辺には授乳室やおむつ替えスペースがあります。</p>
+                <p>・2日目は午前中に鹿公園を観光し、昼食後に神戸へ移動するのがおすすめ。</p>
+            </div>
+        </div>
+
+        <div id="kobe" class="tab-content">
+            <div class="location-header">
+                <h2>神戸エリア</h2>
+                <div class="subtitle">2-3日目：港町神戸で動物とグルメを楽しむ</div>
+            </div>
+
+            <div class="section driving">
+                <h3>移動情報</h3>
+                <div class="info-box">
+                    <p><span class="driving-time">奈良から：約2時間</span></p>
+                    <p><strong>ルート：</strong>奈良 → 第二阪奈道路 → 阪神高速 → 神戸</p>
+                    <p><strong>距離：</strong>約80km</p>
+                    <p><strong>到着時刻目安：</strong>14:00-15:00頃</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>おすすめ観光スポット（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：神戸どうぶつ王国</h4>
+                    <div class="attraction">
+                        <h5>神戸どうぶつ王国</h5>
+                        <div class="address">兵庫県神戸市中央区港島南町7-1-9</div>
+                        <div class="website"><a href="https://www.kobe-oukoku.com/" target="_blank">https://www.kobe-oukoku.com/</a></div>
+                        <div class="description">
+                            <p>全天候型の動物園テーマパーク。「花と動物と人とのふれあい」がテーマ。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>カピバラ：温泉に入るカピバラを間近で見られます。触れ合いタイムもあり。</li>
+                                <li>アルパカ：もふもふのアルパカに餌やり体験。</li>
+                                <li>ペンギン：ペンギンウォークでペンギンが目の前を歩きます。</li>
+                                <li>バードショー：迫力満点の猛禽類のフライトショー。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>屋内施設なので雨でも安心。ベビーカー貸出あり。授乳室・おむつ替えスペース完備。所要時間3-4時間。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>10:00-17:00（土日祝は10:00-17:30）</p>
+                        <p><strong>入園料：</strong>大人2,200円、小学生1,200円、幼児（4-5歳）500円、3歳以下無料</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：神戸ハーバーランド・メリケンパーク</h4>
+                    <div class="attraction">
+                        <h5>神戸ハーバーランド・メリケンパーク</h5>
+                        <div class="address">兵庫県神戸市中央区東川崎町1丁目</div>
+                        <div class="website"><a href="https://www.harborland.co.jp/" target="_blank">https://www.harborland.co.jp/</a></div>
+                        <div class="description">
+                            <p>神戸港に面したウォーターフロントエリア。ショッピング、グルメ、散策が楽しめます。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>神戸ポートタワー：高さ108mの赤い展望塔。神戸のランドマーク。</li>
+                                <li>umieモザイク：ショッピングモール。レストラン街も充実。</li>
+                                <li>メリケンパーク：広い公園でお子様も走り回れます。BE KOBE のモニュメントで記念撮影。</li>
+                                <li>神戸海洋博物館：船の模型や海洋に関する展示。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>夕方から夜にかけての景色が綺麗。夜景も楽しめます。</p>
+                        </div>
+                        <p><strong>アクセス：</strong>無料、24時間開放</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：神戸アンパンマンこどもミュージアム&モール</h4>
+                    <div class="attraction">
+                        <h5>神戸アンパンマンこどもミュージアム&モール</h5>
+                        <div class="address">兵庫県神戸市中央区東川崎町1-6-2</div>
+                        <div class="website"><a href="https://www.kobe-anpanman.jp/" target="_blank">https://www.kobe-anpanman.jp/</a></div>
+                        <div class="description">
+                            <p>3歳のお子様が大喜び！アンパンマンの世界を体験できる参加型ミュージアム。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>アンパンマンごうやパン工場など、アニメの世界を再現。</li>
+                                <li>ステージショー：アンパンマンたちが登場するショー。</li>
+                                <li>ショッピングモール：アンパンマングッズやパン、お土産が充実。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>所要時間2-3時間。混雑時は入場制限あり。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>10:00-17:00</p>
+                        <p><strong>入館料：</strong>2,200-2,500円（1歳以上）</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section food">
+                <h3>おすすめグルメ（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：ステーキランド神戸館</h4>
+                    <div class="attraction">
+                        <h5>ステーキランド神戸館</h5>
+                        <div class="address">兵庫県神戸市中央区北長狭通1-9-17 三宮興業ビル6F</div>
+                        <div class="website"><a href="https://www.steak-land.com/" target="_blank">https://www.steak-land.com/</a></div>
+                        <div class="description">
+                            <p>リーズナブルに神戸牛が楽しめる鉄板焼きレストラン。目の前で焼き上げるパフォーマンスも楽しめます。</p>
+                            <p><strong>特徴：</strong>シェフが目の前で調理。お子様プレートあり。カウンター席とテーブル席。</p>
+                            <p><strong>メニュー：</strong>神戸牛ステーキランチ、神戸牛ハンバーグ、お子様プレートなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:00-22:00</p>
+                        <p><strong>予算：</strong>ランチ2,000-4,000円、ディナー4,000-8,000円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：神戸牛ラーメン 八坐和</h4>
+                    <div class="attraction">
+                        <h5>神戸牛ラーメン 八坐和 ハーバーランドumie店</h5>
+                        <div class="address">兵庫県神戸市中央区東川崎町1-7-2 umie MOSAIC 2F</div>
+                        <div class="website"><a href="https://www.yazawa-kobe.com/" target="_blank">https://www.yazawa-kobe.com/</a></div>
+                        <div class="description">
+                            <p>神戸牛を使ったラーメン。神戸牛の旨味が溶け込んだスープが絶品。</p>
+                            <p><strong>特徴：</strong>お子様向けメニューもあり、カジュアルに楽しめます。ハーバーランド内で便利。</p>
+                            <p><strong>メニュー：</strong>神戸牛ラーメン、神戸牛チャーシュー麺、お子様ラーメンなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:00-22:00</p>
+                        <p><strong>予算：</strong>1,200-2,000円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：南京町（中華街）</h4>
+                    <div class="attraction">
+                        <h5>南京町</h5>
+                        <div class="address">兵庫県神戸市中央区栄町通1-3-18</div>
+                        <div class="website"><a href="https://www.nankinmachi.or.jp/" target="_blank">https://www.nankinmachi.or.jp/</a></div>
+                        <div class="description">
+                            <p>日本三大中華街の一つ。約100店舗が軒を連ねる中華街。</p>
+                            <p><strong>特徴：</strong>豚まん、小籠包、北京ダックなど食べ歩きが楽しい。お子様も食べやすいメニューが豊富。</p>
+                            <p><strong>おすすめ店：</strong>老祥記（豚まん）、民生（餃子）、ユンユン（小籠包）など。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>店舗により異なる（概ね10:00-20:00）</p>
+                        <p><strong>予算：</strong>1,000-2,000円</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4>💡 神戸観光のポイント</h4>
+                <p>・神戸どうぶつ王国は午前中の早い時間が空いています。</p>
+                <p>・ハーバーランドは夕方の景色が綺麗。夜景も楽しめます。</p>
+                <p>・駐車場はumieやモザイクの駐車場が便利（買い物で割引あり）。</p>
+                <p>・2日目は奈良から移動後、午後から観光。3日目は丸一日神戸観光を楽しめます。</p>
+            </div>
+        </div>
+
+        <div id="tokushima" class="tab-content">
+            <div class="location-header">
+                <h2>徳島エリア</h2>
+                <div class="subtitle">4-5日目：渦潮と美術館、阿波の魅力</div>
+            </div>
+
+            <div class="section driving">
+                <h3>移動情報</h3>
+                <div class="info-box">
+                    <p><span class="driving-time">神戸から：約2.5時間</span></p>
+                    <p><strong>ルート：</strong>神戸 → 阪神高速 → 神戸淡路鳴門自動車道（明石海峡大橋経由） → 徳島</p>
+                    <p><strong>距離：</strong>約100km</p>
+                    <p>💡 <span class="highlight">見どころ：</span>明石海峡大橋を渡る絶景ドライブ！淡路SAで休憩がおすすめ。</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>おすすめ観光スポット（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：鳴門の渦潮（渦の道）</h4>
+                    <div class="attraction">
+                        <h5>鳴門の渦潮（渦の道）</h5>
+                        <div class="address">徳島県鳴門市鳴門町土佐泊浦字福池65</div>
+                        <div class="website"><a href="https://www.uzunomichi.jp/" target="_blank">https://www.uzunomichi.jp/</a></div>
+                        <div class="description">
+                            <p>世界最大級の渦潮を間近で見られる海上遊歩道。大鳴門橋の橋桁内に設置された全長450mの遊歩道。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+ガラス張りで、真下45mの渦潮を見下ろせます。スリル満点！</li>
+                                <li>渦潮の見頃：潮の満ち引きにより、1日2回見頃があります。事前に潮見表を確認。</li>
+                                <li>展望室：渦潮の仕組みを学べる展示もあります。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>渦潮は自然現象なので、見頃時刻に合わせて訪問を。所要時間30-45分。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>9:00-18:00（季節により変動）</p>
+                        <p><strong>入場料：</strong>大人510円、中高生410円、小学生260円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：大塚国際美術館</h4>
+                    <div class="attraction">
+                        <h5>大塚国際美術館</h5>
+                        <div class="address">徳島県鳴門市鳴門町土佐泊浦字福池65-1</div>
+                        <div class="website"><a href="https://o-museum.or.jp/" target="_blank">https://o-museum.or.jp/</a></div>
+                        <div class="description">
+                            <p>世界の名画を陶板で原寸大に再現した日本最大級の常設展示スペースを持つ美術館。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>システィーナ礼拝堂：ミケランジェロの天井画と最後の審判を原寸大で再現。</li>
+                                <li>モネの大睡蓮：屋外に展示された大作。</li>
+                                <li>古代から現代まで：1,000点以上の西洋名画を時代順に展示。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>ベビーカー貸出あり。授乳室完備。所要時間2-3時間。広いのでお子様の体力に合わせて。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>9:30-17:00</p>
+                        <p><strong>入館料：</strong>大人3,300円、大学生2,200円、小中高生550円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：眉山ロープウェイ</h4>
+                    <div class="attraction">
+                        <h5>眉山ロープウェイ</h5>
+                        <div class="address">徳島県徳島市新町2-20（山麓駅）</div>
+                        <div class="website"><a href="https://www.bizan.co.jp/" target="_blank">https://www.bizan.co.jp/</a></div>
+                        <div class="description">
+                            <p>徳島市のシンボル・眉山（標高290m）へロープウェイで約6分。徳島市街を一望できます。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>展望台：360度のパノラマビュー。天気が良ければ淡路島や紀伊半島も。</li>
+                                <li>夜景：日没後の夜景も美しい。</li>
+                                <li>お子様も楽しめる：ロープウェイに乗るだけでも楽しい体験。</li>
+                            </ul>
+                        </div>
+                        <p><strong>営業時間：</strong>9:00-21:00</p>
+                        <p><strong>料金：</strong>往復 大人1,030円、小学生510円</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section food">
+                <h3>おすすめグルメ（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：徳島ラーメン 麺王</h4>
+                    <div class="attraction">
+                        <h5>徳島ラーメン 麺王 徳島駅前本店</h5>
+                        <div class="address">徳島県徳島市両国橋12-2</div>
+                        <div class="website"><a href="https://www.meno.co.jp/" target="_blank">https://www.meno.co.jp/</a></div>
+                        <div class="description">
+                            <p>徳島名物の濃厚豚骨醤油ラーメン。生卵を入れて食べるのが徳島流。</p>
+                            <p><strong>特徴：</strong>お子様向けにあっさり味も注文可能。座敷席あり。</p>
+                            <p><strong>メニュー：</strong>徳島ラーメン、チャーシュー麺、お子様ラーメンなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:00-翌3:00</p>
+                        <p><strong>予算：</strong>700-1,000円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：びんび家（海鮮料理）</h4>
+                    <div class="attraction">
+                        <h5>びんび家</h5>
+                        <div class="address">徳島県鳴門市鳴門町土佐泊浦字大毛16-45</div>
+                        <div class="website"><a href="https://www.binbiya.com/" target="_blank">https://www.binbiya.com/</a></div>
+                        <div class="description">
+                            <p>鳴門の新鮮な海鮮料理。鳴門鯛や鳴門わかめが絶品。</p>
+                            <p><strong>特徴：</strong>お子様メニューあり。海を見ながら食事が楽しめます。</p>
+                            <p><strong>メニュー：</strong>鳴門鯛定食、海鮮丼、お子様プレートなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:00-15:00、17:00-21:00</p>
+                        <p><strong>予算：</strong>1,500-3,000円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：阿波尾鶏料理</h4>
+                    <div class="attraction">
+                        <h5>阿波尾鶏 鳥八</h5>
+                        <div class="address">徳島県徳島市栄町1-51</div>
+                        <div class="description">
+                            <p>徳島のブランド鶏・阿波尾鶏を使った料理。</p>
+                            <p><strong>特徴：</strong>焼き鳥、親子丼、唐揚げなど。お子様も食べやすいメニュー。</p>
+                            <p><strong>メニュー：</strong>阿波尾鶏の焼き鳥、親子丼、唐揚げ定食など。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>17:00-23:00</p>
+                        <p><strong>予算：</strong>1,500-2,500円</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4>💡 徳島観光のポイント</h4>
+                <p>・渦潮の見頃時刻は事前にウェブサイトで確認を。</p>
+                <p>・大塚国際美術館は広いので、お子様の体力に合わせて見学エリアを選択。</p>
+                <p>・淡路島の淡路SAは観覧車もあり、休憩スポットとしておすすめ。</p>
+                <p>・4日目は移動と観光、5日目は丸一日徳島観光を楽しめます。</p>
+            </div>
+        </div>
+
+        <div id="kochi" class="tab-content">
+            <div class="location-header">
+                <h2>高知エリア</h2>
+                <div class="subtitle">6日目：渓谷美と土佐の食文化</div>
+            </div>
+
+            <div class="section driving">
+                <h3>移動情報</h3>
+                <div class="info-box">
+                    <p><span class="driving-time">徳島から：約3時間</span></p>
+                    <p><strong>ルート：</strong>徳島 → 徳島自動車道 → 高知自動車道 → 高知</p>
+                    <p><strong>距離：</strong>約130km</p>
+                    <p>💡 <span class="highlight">途中立ち寄り：</span>大歩危・小歩危の渓谷美を楽しむ</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>おすすめ観光スポット（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：大歩危峡遊覧船</h4>
+                    <div class="attraction">
+                        <h5>大歩危峡遊覧船</h5>
+                        <div class="address">徳島県三好市山城町西宇1520</div>
+                        <div class="website"><a href="https://www.mannaka.co.jp/boat/" target="_blank">https://www.mannaka.co.jp/boat/</a></div>
+                        <div class="description">
+                            <p>吉野川の渓谷美を船から楽しむ約30分の遊覧。2億年の時を経て形成された渓谷は圧巻。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>奇岩・怪石：獅子岩、夫婦岩など、自然が作り出した造形美。</li>
+                                <li>エメラルドグリーンの水：透明度の高い美しい川。</li>
+                                <li>お子様も楽しめる：ライフジャケット着用で安全。船長の説明も楽しい。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>天候により運休の場合あり。事前確認を。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>9:00-17:00</p>
+                        <p><strong>料金：</strong>大人1,200円、小学生600円、幼児無料</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：高知城</h4>
+                    <div class="attraction">
+                        <h5>高知城</h5>
+                        <div class="address">高知県高知市丸ノ内1-2-1</div>
+                        <div class="website"><a href="https://kochipark.jp/kochijyo/" target="_blank">https://kochipark.jp/kochijyo/</a></div>
+                        <div class="description">
+                            <p>現存天守12城の一つ。山内一豊が築いた南海の名城。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>天守閣：最上階からは高知市街を一望。</li>
+                                <li>追手門：天守と追手門が一枚の写真に収まる珍しい構図。</li>
+                                <li>本丸御殿：天守と本丸御殿が現存する唯一の城。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>天守閣まで登らなくても、外観を見るだけでも価値あり。</p>
+                        </div>
+                        <p><strong>開館時間：</strong>9:00-17:00</p>
+                        <p><strong>入館料：</strong>大人420円、18歳未満無料</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：ひろめ市場</h4>
+                    <div class="attraction">
+                        <h5>ひろめ市場</h5>
+                        <div class="address">高知県高知市帯屋町2-3-1</div>
+                        <div class="website"><a href="https://hirome.co.jp/" target="_blank">https://hirome.co.jp/</a></div>
+                        <div class="description">
+                            <p>高知の台所。約60店舗が集まる屋台村スタイルの市場。</p>
+                            <p><strong>特徴：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>様々な店舗：かつおのたたき、餃子、ラーメン、寿司など多彩。</li>
+                                <li>共有スペース：好きな店で買って、共有スペースで食べるスタイル。</li>
+                                <li>お子様連れでも気軽：活気ある雰囲気で、お子様連れ多数。</li>
+                            </ul>
+                        </div>
+                        <p><strong>営業時間：</strong>店舗により異なる（概ね10:00-22:00）</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section food">
+                <h3>おすすめグルメ（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：明神丸（かつおのたたき）</h4>
+                    <div class="attraction">
+                        <h5>明神丸 ひろめ市場店</h5>
+                        <div class="address">高知県高知市帯屋町2-3-1 ひろめ市場内</div>
+                        <div class="website"><a href="https://myojinmaru.com/" target="_blank">https://myojinmaru.com/</a></div>
+                        <div class="description">
+                            <p>高知名物かつおのたたき！藁焼きの香ばしさが絶品。</p>
+                            <p><strong>特徴：</strong>目の前で藁焼きにする実演。活気ある市場内で、お子様連れ多数。</p>
+                            <p><strong>メニュー：</strong>かつおのたたき、かつお丼、刺身盛り合わせなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>10:00-22:00</p>
+                        <p><strong>予算：</strong>1,000-2,000円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：祖谷そば もみじ亭</h4>
+                    <div class="attraction">
+                        <h5>祖谷そば もみじ亭</h5>
+                        <div class="address">徳島県三好市山城町西宇1468-1</div>
+                        <div class="description">
+                            <p>大歩危エリアの名物。素朴な味わいの手打ちそば。</p>
+                            <p><strong>特徴：</strong>太めの麺が特徴。渓谷を眺めながら食事。</p>
+                            <p><strong>メニュー：</strong>祖谷そば、天ぷらそば、そば定食など。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:00-17:00</p>
+                        <p><strong>予算：</strong>800-1,200円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：土佐料理 司</h4>
+                    <div class="attraction">
+                        <h5>土佐料理 司 本店</h5>
+                        <div class="address">高知県高知市はりまや町1-2-15</div>
+                        <div class="website"><a href="https://tosa-tsukasa.com/" target="_blank">https://tosa-tsukasa.com/</a></div>
+                        <div class="description">
+                            <p>高知の郷土料理が楽しめる老舗。</p>
+                            <p><strong>特徴：</strong>かつおのたたき、皿鉢料理、うつぼの唐揚げなど。個室あり。</p>
+                            <p><strong>メニュー：</strong>土佐御膳、かつお定食、お子様ランチなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:30-14:00、17:00-22:00</p>
+                        <p><strong>予算：</strong>2,000-4,000円</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4>💡 高知観光のポイント</h4>
+                <p>・大歩危峡遊覧船は天候により運休の場合あり。事前確認を。</p>
+                <p>・ひろめ市場は昼時は混雑するので、少し時間をずらすのがおすすめ。</p>
+                <p>・高知は日曜市も有名。日曜日なら日曜市も訪れてみては。</p>
+                <p>・6日目は移動と観光で充実した一日に。</p>
+            </div>
+        </div>
+
+        <div id="ehime" class="tab-content">
+            <div class="location-header">
+                <h2>愛媛エリア</h2>
+                <div class="subtitle">7日目：松山城と道後温泉、みかんの国</div>
+            </div>
+
+            <div class="section driving">
+                <h3>移動情報</h3>
+                <div class="info-box">
+                    <p><span class="driving-time">高知から：約3時間</span></p>
+                    <p><strong>ルート：</strong>高知 → 高知自動車道 → 松山自動車道 → 松山</p>
+                    <p><strong>距離：</strong>約140km</p>
+                    <p>💡 <span class="highlight">途中立ち寄り：</span>仁淀川の「仁淀ブルー」（時間があれば）</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>おすすめ観光スポット（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：松山城</h4>
+                    <div class="attraction">
+                        <h5>松山城</h5>
+                        <div class="address">愛媛県松山市丸之内1</div>
+                        <div class="website"><a href="https://www.matsuyamajo.jp/" target="_blank">https://www.matsuyamajo.jp/</a></div>
+                        <div class="description">
+                            <p>現存12天守の一つ。標高132mの勝山山頂に建つ平山城。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>ロープウェイ・リフト：山頂まで約3分。お子様もロープウェイに大喜び。</li>
+                                <li>天守閣：最上階からは松山市街と瀬戸内海を一望。</li>
+                                <li>本丸広場：広い芝生でお子様も遊べます。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>ベビーカーは山麓駅で預けることをおすすめ。</p>
+                        </div>
+                        <p><strong>開館時間：</strong>9:00-17:00（季節により変動）</p>
+                        <p><strong>料金：</strong>天守観覧券 大人520円、小学生160円 / ロープウェイ往復 大人520円、小学生260円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：道後温泉</h4>
+                    <div class="attraction">
+                        <h5>道後温泉本館・飛鳥乃湯泉</h5>
+                        <div class="address">愛媛県松山市道後湯之町5-6</div>
+                        <div class="website"><a href="https://dogo.jp/" target="_blank">https://dogo.jp/</a></div>
+                        <div class="description">
+                            <p>日本最古の温泉。道後温泉本館は現在保存修理工事中ですが、外観見学と周辺散策が楽しめます。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>飛鳥乃湯泉：入浴可能な別館。美しい建築。</li>
+                                <li>道後温泉商店街：お土産屋さんや飲食店が並ぶ。</li>
+                                <li>坊っちゃんカラクリ時計：1時間ごとにからくり人形が登場。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>浴衣レンタルもあり、温泉街散策が楽しめます。</p>
+                        </div>
+                        <p><strong>飛鳥乃湯泉営業時間：</strong>6:00-23:00</p>
+                        <p><strong>入浴料：</strong>大人600円、小学生300円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：えひめこどもの城</h4>
+                    <div class="attraction">
+                        <h5>えひめこどもの城</h5>
+                        <div class="address">愛媛県松山市西野町乙108-1</div>
+                        <div class="website"><a href="https://www.i-kodomo.jp/" target="_blank">https://www.i-kodomo.jp/</a></div>
+                        <div class="description">
+                            <p>大型遊具や体験施設が充実した子供向けテーマパーク。3歳のお子様が一日中楽しめます。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>大型遊具：ローラー滑り台、アスレチックなど。</li>
+                                <li>ボブスレー：全長188mのコースを滑走。</li>
+                                <li>てっぺんとりで：展望台からの眺めも良い。</li>
+                            </ul>
+                        </div>
+                        <p><strong>開園時間：</strong>9:00-17:00</p>
+                        <p><strong>入園料：</strong>無料（一部有料施設あり）</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section food">
+                <h3>おすすめグルメ（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：郷土料理 五志喜</h4>
+                    <div class="attraction">
+                        <h5>郷土料理 五志喜 本店</h5>
+                        <div class="address">愛媛県松山市三番町3-5-4</div>
+                        <div class="website"><a href="https://www.goshiki-tai.com/" target="_blank">https://www.goshiki-tai.com/</a></div>
+                        <div class="description">
+                            <p>愛媛名物の鯛めし。松山風の炊き込みご飯タイプ。</p>
+                            <p><strong>特徴：</strong>お子様メニューあり、座敷席も。鯛の旨味が染み込んだご飯が絶品。</p>
+                            <p><strong>メニュー：</strong>鯛めし御膳、鯛の刺身、お子様ランチなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:00-14:30、17:00-21:00</p>
+                        <p><strong>予算：</strong>1,500-3,000円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：道後の町屋</h4>
+                    <div class="attraction">
+                        <h5>道後の町屋</h5>
+                        <div class="address">愛媛県松山市道後湯之町14-26</div>
+                        <div class="website"><a href="https://dogo-machiya.com/" target="_blank">https://dogo-machiya.com/</a></div>
+                        <div class="description">
+                            <p>道後温泉街にあるカフェ＆レストラン。じゃこ天や鯛めしなど愛媛グルメが楽しめます。</p>
+                            <p><strong>特徴：</strong>古民家を改装したおしゃれな空間。お子様連れでも利用しやすい。</p>
+                            <p><strong>メニュー：</strong>じゃこ天定食、鯛めし、愛媛みかんスイーツなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:00-21:00</p>
+                        <p><strong>予算：</strong>1,000-2,000円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：労研饅頭たけうち本店</h4>
+                    <div class="attraction">
+                        <h5>労研饅頭たけうち本店</h5>
+                        <div class="address">愛媛県松山市勝山町2-18-7</div>
+                        <div class="description">
+                            <p>松山名物の労研饅頭。薄皮にこしあんが入った蒸し饅頭。</p>
+                            <p><strong>特徴：</strong>1個80円とリーズナブル。お子様のおやつにも最適。</p>
+                            <p><strong>メニュー：</strong>労研饅頭（こしあん、つぶあん）</p>
+                        </div>
+                        <p><strong>営業時間：</strong>7:00-18:00</p>
+                        <p><strong>予算：</strong>80円/個</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4>💡 愛媛観光のポイント</h4>
+                <p>・松山城のロープウェイは混雑時は待ち時間あり。リフトもあります。</p>
+                <p>・道後温泉街は浴衣レンタルもあり、温泉街散策が楽しめます。</p>
+                <p>・愛媛はみかんの産地。お土産にみかんジュースやゼリーがおすすめ。</p>
+                <p>・7日目は移動と観光で充実した一日に。</p>
+            </div>
+        </div>
+
+        <div id="kagawa" class="tab-content">
+            <div class="location-header">
+                <h2>香川エリア</h2>
+                <div class="subtitle">8日目：うどん県で讃岐うどんと島巡り</div>
+            </div>
+
+            <div class="section driving">
+                <h3>移動情報</h3>
+                <div class="info-box">
+                    <p><span class="driving-time">愛媛から：約3時間</span></p>
+                    <p><strong>ルート：</strong>松山 → 今治 → しまなみ海道 → 尾道 → 瀬戸中央自動車道 → 高松</p>
+                    <p><strong>距離：</strong>約150km</p>
+                    <p>💡 <span class="highlight">見どころ：</span>しまなみ海道の絶景ドライブ！複数の橋を渡る爽快な体験。</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>おすすめ観光スポット（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：栗林公園</h4>
+                    <div class="attraction">
+                        <h5>栗林公園</h5>
+                        <div class="address">香川県高松市栗林町1-20-16</div>
+                        <div class="website"><a href="https://www.my-kagawa.jp/ritsuringarden" target="_blank">https://www.my-kagawa.jp/ritsuringarden</a></div>
+                        <div class="description">
+                            <p>国の特別名勝。江戸時代初期から100年以上かけて造られた大名庭園。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>6つの池と13の築山：変化に富んだ景観。</li>
+                                <li>鯉の餌やり：お子様に人気。餌は園内で購入可能。</p>
+                                <li>和船遊覧：南湖を和船で遊覧（有料）。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>ベビーカーでも回れるルートあり。所要時間1-2時間。</p>
+                        </div>
+                        <p><strong>開園時間：</strong>7:00-17:00（季節により変動）</p>
+                        <p><strong>入園料：</strong>大人410円、小中学生170円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：金刀比羅宮（こんぴらさん）</h4>
+                    <div class="attraction">
+                        <h5>金刀比羅宮</h5>
+                        <div class="address">香川県仲多度郡琴平町892-1</div>
+                        <div class="website"><a href="https://www.konpira.or.jp/" target="_blank">https://www.konpira.or.jp/</a></div>
+                        <div class="description">
+                            <p>「こんぴらさん」の愛称で親しまれる海の守り神。本宮まで785段の石段。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>大門（365段）：お子様連れの場合は、ここまででも十分楽しめます。</li>
+                                <li>参道の商店街：お土産屋さんや飲食店が並ぶ。</li>
+                                <li>本宮（785段）：体力に自信があれば挑戦を。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>無理せず途中まででOK。参道のお土産屋さんも楽しい。</p>
+                        </div>
+                        <p><strong>参拝時間：</strong>6:00-18:00（季節により変動）</p>
+                        <p><strong>参拝料：</strong>無料</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：新屋島水族館</h4>
+                    <div class="attraction">
+                        <h5>新屋島水族館</h5>
+                        <div class="address">香川県高松市屋島東町1785-1</div>
+                        <div class="website"><a href="https://www.new-yashima-aq.com/" target="_blank">https://www.new-yashima-aq.com/</a></div>
+                        <div class="description">
+                            <p>屋島山上にある水族館。イルカショーやアシカショーが人気。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>イルカライブ：イルカのジャンプやダンス。</li>
+                                <li>アシカライブ：アシカの愉快なパフォーマンス。</li>
+                                <li>ペンギン：間近でペンギンを観察。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>3歳のお子様も楽しめます。所要時間2-3時間。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>9:00-17:00</p>
+                        <p><strong>入館料：</strong>大人1,500円、中高生700円、3歳以上500円</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section food">
+                <h3>おすすめグルメ（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：うどん本陣 山田家</h4>
+                    <div class="attraction">
+                        <h5>うどん本陣 山田家 本店</h5>
+                        <div class="address">香川県高松市牟礼町牟礼3186</div>
+                        <div class="website"><a href="https://www.yamada-ya.com/" target="_blank">https://www.yamada-ya.com/</a></div>
+                        <div class="description">
+                            <p>国の登録有形文化財の建物で讃岐うどんを。座敷あり、お子様うどんあり。</p>
+                            <p><strong>特徴：</strong>美しい庭園を眺めながら食事。コシの強い本格讃岐うどん。</p>
+                            <p><strong>メニュー：</strong>ざるうどん、かけうどん、釜揚げうどん、お子様うどんなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>10:00-20:00</p>
+                        <p><strong>予算：</strong>800-1,500円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：がもう</h4>
+                    <div class="attraction">
+                        <h5>がもう</h5>
+                        <div class="address">香川県坂出市加茂町420-1</div>
+                        <div class="description">
+                            <p>地元で人気のうどん店。セルフサービスで気軽に楽しめます。</p>
+                            <p><strong>特徴：</strong>リーズナブルで本格的な讃岐うどん。行列ができる人気店。</p>
+                            <p><strong>メニュー：</strong>かけうどん、ぶっかけうどん、天ぷらなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>8:30-13:30（売り切れ次第終了）</p>
+                        <p><strong>予算：</strong>300-600円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：骨付鳥 一鶴</h4>
+                    <div class="attraction">
+                        <h5>骨付鳥 一鶴 高松店</h5>
+                        <div class="address">香川県高松市鍛冶屋町4-11</div>
+                        <div class="website"><a href="https://www.ikkaku.co.jp/" target="_blank">https://www.ikkaku.co.jp/</a></div>
+                        <div class="description">
+                            <p>香川名物の骨付鳥。ジューシーで香ばしい鶏もも肉。</p>
+                            <p><strong>特徴：</strong>「おやどり」（歯ごたえあり）と「ひなどり」（柔らかい）の2種類。お子様には「ひなどり」がおすすめ。</p>
+                            <p><strong>メニュー：</strong>骨付鳥（おやどり・ひなどり）、とりめし、サラダなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:00-22:00</p>
+                        <p><strong>予算：</strong>1,000-2,000円</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4>💡 香川観光のポイント</h4>
+                <p>・讃岐うどん店は早めに売り切れることも。昼前の訪問がおすすめ。</p>
+                <p>・金刀比羅宮は無理せず途中まででOK。参道のお土産屋さんも楽しい。</p>
+                <p>・しまなみ海道は来島海峡SAや道の駅での休憩がおすすめ。</p>
+                <p>・8日目は移動と観光で充実した一日に。</p>
+            </div>
+        </div>
+
+        <div id="aichi" class="tab-content">
+            <div class="location-header">
+                <h2>愛知エリア</h2>
+                <div class="subtitle">9日目：香川から愛知へ、帰路の途中で一泊</div>
+            </div>
+
+            <div class="section driving">
+                <h3>移動情報</h3>
+                <div class="info-box">
+                    <p><span class="driving-time">香川から：約4.5時間</span></p>
+                    <p><strong>ルート：</strong>高松 → 瀬戸中央自動車道（瀬戸大橋） → 山陽道 → 名神高速 → 東名阪道 → 愛知</p>
+                    <p><strong>距離：</strong>約350km</p>
+                    <p>💡 <span class="highlight">見どころ：</span>瀬戸大橋を渡る絶景ドライブ！</p>
+                    <p><strong>到着時刻目安：</strong>14:00-15:00頃</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>おすすめ観光スポット（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：ラグーナテンボス（蒲郡）</h4>
+                    <div class="attraction">
+                        <h5>ラグーナテンボス</h5>
+                        <div class="address">愛知県蒲郡市海陽町2-3</div>
+                        <div class="website"><a href="https://www.lagunatenbosch.co.jp/" target="_blank">https://www.lagunatenbosch.co.jp/</a></div>
+                        <div class="description">
+                            <p>海をテーマにした複合リゾート。遊園地、ショッピング、温泉が楽しめます。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>ラグナシア（遊園地）：3歳から楽しめるアトラクション多数。</li>
+                                <li>ラグーナの湯：天然温泉で旅の疲れを癒す。</li>
+                                <li>フェスティバルマーケット：ショッピングとグルメ。</li>
+                                <li>ガラス床：床の一部が
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>混雑していない穴場スポット。お子様も楽しめます。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>10:00-22:00（施設により異なる）</p>
+                        <p><strong>入園料：</strong>ラグナシア 大人2,250円、小学生1,300円、幼児（3歳以上）800円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：竹島・竹島水族館（蒲郡）</h4>
+                    <div class="attraction">
+                        <h5>竹島・竹島水族館</h5>
+                        <div class="address">愛知県蒲郡市竹島町1-6</div>
+                        <div class="website"><a href="https://www.city.gamagori.lg.jp/site/takesui/" target="_blank">https://www.city.gamagori.lg.jp/site/takesui/</a></div>
+                        <div class="description">
+                            <p>三河湾に浮かぶ小島・竹島と、ユニークな展示で人気の竹島水族館。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>竹島：橋で渡れる小島。島内散策は15分程度。</li>
+                                <li>竹島水族館：手作り感あふれる展示が人気。タッチプールでお子様も楽しめる。</li>
+                                <li>カピバラショー：愛嬌たっぷりのカピバラ。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>入館料が安く、コンパクトで見やすい。所要時間1-2時間。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>9:00-17:00</p>
+                        <p><strong>入館料：</strong>大人500円、小中学生200円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：常滑やきもの散歩道</h4>
+                    <div class="attraction">
+                        <h5>常滑やきもの散歩道</h5>
+                        <div class="address">愛知県常滑市栄町</div>
+                        <div class="website"><a href="https://www.tokoname-kankou.net/" target="_blank">https://www.tokoname-kankou.net/</a></div>
+                        <div class="description">
+                            <p>日本六古窯の一つ、常滑焼の産地。レンガ造りの煙突や窯、坂道が風情ある街並み。</p>
+                            <p><strong>見どころ：</strong></p>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>やきもの散歩道：Aコース（1.6km、約60分）とBコース（4km、約2.5時間）。</li>
+                                <li>陶磁器会館：常滑焼の展示・販売。</li>
+                                <li>招き猫：巨大な招き猫「とこにゃん」が有名。</li>
+                            </ul>
+                            <p>💡 <span class="highlight">ポイント：</span>坂道が多いので、ベビーカーより抱っこ紐がおすすめ。</p>
+                        </div>
+                        <p><strong>散策：</strong>無料、24時間可能</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section food">
+                <h3>おすすめグルメ（オプション）</h3>
+                
+                <div class="option-group">
+                    <h4>オプション1：ひつまぶし</h4>
+                    <div class="attraction">
+                        <h5>まるや本店 名古屋駅店</h5>
+                        <div class="address">愛知県名古屋市中村区名駅1-1-4 JRセントラルタワーズ12F</div>
+                        <div class="website"><a href="https://www.maruya-honten.com/" target="_blank">https://www.maruya-honten.com/</a></div>
+                        <div class="description">
+                            <p>名古屋名物のひつまぶし。うなぎの蒲焼を3通りの食べ方で楽しめます。</p>
+                            <p><strong>特徴：</strong>お子様メニューあり。名古屋駅直結で便利。</p>
+                            <p><strong>メニュー：</strong>ひつまぶし、うな重、お子様ひつまぶしなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:00-22:00</p>
+                        <p><strong>予算：</strong>3,000-5,000円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション2：味噌カツ</h4>
+                    <div class="attraction">
+                        <h5>矢場とん 名古屋駅名鉄店</h5>
+                        <div class="address">愛知県名古屋市中村区名駅1-2-1 名鉄百貨店本店9F</div>
+                        <div class="website"><a href="https://www.yabaton.com/" target="_blank">https://www.yabaton.com/</a></div>
+                        <div class="description">
+                            <p>名古屋名物の味噌カツ。甘辛い味噌ダレが特徴。</p>
+                            <p><strong>特徴：</strong>お子様メニューあり。ボリューム満点。</p>
+                            <p><strong>メニュー：</strong>味噌カツ定食、わらじとんかつ、お子様プレートなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>11:00-22:00</p>
+                        <p><strong>予算：</strong>1,500-2,500円</p>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <h4>オプション3：手羽先</h4>
+                    <div class="attraction">
+                        <h5>世界の山ちゃん 名古屋駅西口店</h5>
+                        <div class="address">愛知県名古屋市中村区椿町6-9</div>
+                        <div class="website"><a href="https://www.yamachan.co.jp/" target="_blank">https://www.yamachan.co.jp/</a></div>
+                        <div class="description">
+                            <p>名古屋名物の手羽先唐揚げ。スパイシーで病みつきになる味。</p>
+                            <p><strong>特徴：</strong>お子様向けには辛くない手羽先もあり。</p>
+                            <p><strong>メニュー：</strong>幻の手羽先、どて煮、味噌串カツなど。</p>
+                        </div>
+                        <p><strong>営業時間：</strong>17:00-23:00</p>
+                        <p><strong>予算：</strong>2,000-3,000円</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips">
+                <h4>💡 愛知観光のポイント</h4>
+                <p>・蒲郡エリアは混雑していない穴場スポット。ゆったり観光できます。</p>
+                <p>・名古屋駅周辺は駐車場が高いので、ホテルの駐車場を利用するのがおすすめ。</p>
+                <p>・翌日の帰路に備えて、早めにホテルにチェックイン。</p>
+                <p>・9日目は移動がメインですが、午後から軽く観光も楽しめます。</p>
+            </div>
+
+            <div class="section">
+                <h3>10日目の準備</h3>
+                <div class="info-box">
+                    <p><strong>翌日の予定：</strong>愛知 → つくば（約4時間、約300km）</p>
+                    <p><strong>出発時刻目安：</strong>朝8:00出発 → 途中SA休憩2回 → 13:00頃つくば到着</p>
+                    <p>💡 <span class="highlight">ポイント：</span>お土産は前日までに購入しておくとスムーズ。</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div style="margin-bottom: 20px;">
+                <h3 style="margin-bottom: 10px;">緊急連絡先</h3>
+                <p><strong>救急・警察・消防：</strong>110番（警察）、119番（救急・消防）</p>
+                <p><strong>道路緊急ダイヤル：</strong>#9910</p>
+                <p><strong>JAFロードサービス：</strong>0570-00-8139</p>
+            </div>
+            <p>🚗 つくば発 四国10日間家族旅行プラン 🌊</p>
+            <p>素敵な旅の思い出をたくさん作ってください！</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">※観光施設の営業時間・料金は変更される場合があります。訪問前に公式サイトでご確認ください。</p>
+        </footer>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            tablinks = document.getElementsByClassName("tab");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
